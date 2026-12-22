@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ChatterBox — Chats</title>
+  <style>
+    body { font-family: Arial; max-width: 500px; margin: 40px auto; padding: 0 16px; }
+    input { width: 100%; padding: 8px; margin-bottom: 12px; box-sizing: border-box; }
+    .chat { border: 1px solid #812fbb; padding: 10px; margin-bottom: 8px; border-radius: 6px; cursor: pointer; }
+    .chat:hover { background: #ab2525; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h2>Chats</h2>
+    <a href="login.html">Logout</a>
+  </div>
+  <input id="search" placeholder="Search contact..." onkeyup="filterChats()">
+  <div id="list"></div>
+
+  <script>
+    const chats = [
+      { name: "Arun", msg: "Hackathon plan ready-aa?" },
+      { name: "Divya", msg: "Wireframe docs-la potachu" },
+      { name: "Karthik", msg: "Demo time 5 mins thaan" }
+    ];
+
+    function render(items) {
+      list.innerHTML = items.map(c =>
+        `<div class="chat" onclick="location.href='chat.html?user=' + encodeURIComponent('${c.name}')"
+          <strong>${c.name}</strong><br><small>${c.msg}</small>
+        </div>`
+      ).join("");
+    }
+
+    function filterChats() {
+      const q = search.value.toLowerCase();
+      render(chats.filter(c => c.name.toLowerCase().includes(q)));
+    }
+
+    render(chats);
+  </script>
+</body>
+</html>

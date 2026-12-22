@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 100px; }
+    input, button { display: block; margin: 10px auto; padding: 8px; width: 220px; }
+  </style>
+</head>
+<body>
+  <h2>ChatterBox Login</h2>
+  <input id="email" type="text" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <button onclick="location.href='chats.html'">Demo Login</button>
+
+  <script>
+    function login() {
+      if (email.value && pass.value) {
+        location.href = "chats.html";
+      } else {
+        alert("Enter email and password");
+      }
+    }
+  </script>
+</body>
+</html>

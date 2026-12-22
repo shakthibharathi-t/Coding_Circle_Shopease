@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ChatterBox — Settings</title>
+  <style>
+    body { font-family: Arial; max-width: 450px; margin: 40px auto; padding: 0 16px; }
+    .dark { background: #0f172a; color: #f8fafc; }
+    .row { margin: 12px 0; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; margin-top: 4px; }
+    button { padding: 8px 12px; margin-right: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a href="chats.html">← Back to Chats</a>
+  <h2>Profile & Settings</h2>
+
+  <div class="row">
+    <label>Name</label>
+    <input id="nameInp" value="Shakthi Bharathi T">
+  </div>
+  <div class="row">
+    <label>Bio / Status</label>
+    <input id="bioInp" value="Mini Hackathon Demo">
+  </div>
+
+  <button onclick="toggleTheme()">Light / Dark Theme</button>
+  <button onclick="resetDemo()">Reset Demo Data</button>
+  <button onclick="location.href='login.html'">Logout</button>
+
+  <script>
+    const savedTheme = localStorage.getItem("cb_theme");
+    if (savedTheme === "dark") document.body.classList.add("dark");
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("cb_theme", isDark ? "dark" : "light");
+    }
+
+    function resetDemo() {
+      localStorage.clear();
+      document.body.classList.remove("dark");
+      alert("Demo data reset!");
+    }
+  </script>
+</body>
+</html>
